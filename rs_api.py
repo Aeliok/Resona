@@ -9,7 +9,7 @@ import re
 import subprocess
 import threading
 import time
-from rs_core import CACHE_DIR, DOWNLOADS_FILE, HOME, IS_WIN, MAX_DOWNLOADS, MINI_MIN, MINI_TITLE, NO_WINDOW, PLAYS_FILE, SPOTIFY_RE, TITLE, URL_RE, VERSION, VIDEO_EXT, find_tool, log, python_exe
+from rs_core import CACHE_DIR, DOWNLOADS_FILE, HOME, IS_WIN, MAX_DOWNLOADS, MINI_MIN, MINI_TITLE, NO_WINDOW, PLAYS_FILE, SPOTIFY_RE, TITLE, UPDATE_REPO, URL_RE, VERSION, VIDEO_EXT, find_tool, log, python_exe
 from rs_debug import DBG_DIR, copy_to_clipboard, dbg_build, dbg_clear, dbg_count, dbg_prune, dbg_redact, note_exc, note_page_error, set_dbg_hook
 from rs_library import Library, path_key, read_track, track_id
 from rs_media import cache_size_mb, resize_jpeg
@@ -713,7 +713,10 @@ class Api:
     def upd_status(self):
         return {"engine": self._engine_version(), "engine_new": self._upd_engine, "app": VERSION,
                 "app_new": self._upd_app, "ready": bool(self._upd_file and os.path.isfile(self._upd_file)),
-                "busy": self._upd_busy, "source": self._prefs["update_url"]}
+                "busy": self._upd_busy, "source": self._upd_src()}
+
+    def _upd_src(self):
+        return self._prefs["update_url"] or UPDATE_REPO
 
     def _push_upd(self):
         self._js("updState", self.upd_status())
@@ -750,18 +753,13 @@ class Api:
         return True
 
     def upd_check(self, auto=False):
-        """Asks the update source (Settings > Updates) whether a newer Resona exists; downloads it when asked to."""
+        """Asks the update source (GitHub releases of Aeliok/Resona, or the one set in Settings > Updates) whether a newer Resona exists; downloads it when asked to."""
         def work():
             with self._upd_lock:
-                src = self._prefs["update_url"]
-                if not src:
-                    if not auto:
-                        self._js("toast", "Add the update address first (Settings > Updates).", "err")
-                    return
                 self._upd_busy = "check"
                 self._push_upd()
                 try:
-                    man = check_app_update(src, VERSION, self._get_json)
+                    man = check_app_update(self._upd_src(), VERSION, self._get_json)
                     self._prefs["upd_check"] = time.time()
                     save_settings(self._prefs)
                     self._upd_app = man
@@ -839,7 +837,7 @@ class Api:
                     now = time.time()
                     if self._prefs["auto_ytdlp"] and now - self._prefs["ytdlp_check"] > 86400:
                         self.update_engine(auto=True)
-                    if self._prefs["update_url"] and now - self._prefs["upd_check"] > 6 * 3600:
+                    if now - self._prefs["upd_check"] > 6 * 3600:
                         self.upd_check(auto=True)
                 except Exception as e:
                     log("update loop: " + str(e))

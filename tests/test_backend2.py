@@ -75,6 +75,12 @@ quit_called = []; api.tray_quit = lambda: quit_called.append(1)
 api.upd_install(); time.sleep(1.6)
 check("installer started", ran and ran[0].endswith("Resona-Setup.exe"), ran)
 check("app quits for the installer", quit_called)
+asked = []
+api._get_json = lambda url, timeout=20: asked.append(url) or {"tag_name": "v0.1R", "assets": []}
+api._prefs.update(update_url=""); api._upd_app = None
+api.upd_check(auto=False); time.sleep(0.4)
+check("no address set: asks the official GitHub releases", asked == ["https://api.github.com/repos/Aeliok/Resona/releases/latest"], asked)
+check("no address set: status shows the official source", api.upd_status()["source"] == "Aeliok/Resona")
 sent.clear(); api._prefs["ytdlp_check"] = 0
 api.update_engine(auto=False); time.sleep(0.5)
 check("yt-dlp up to date message", any(e[0] == "toast" and "up to date" in e[1] for e in sent), [e for e in sent if e[0] == "toast"])

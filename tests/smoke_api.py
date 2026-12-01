@@ -10,7 +10,7 @@ def check(n, c, x=""):
     global PASS, FAIL
     if c: PASS += 1; print("  ok  ", n)
     else: FAIL += 1; print("  FAIL", n, x)
-check("version", app.VERSION == "0.8.34R", app.VERSION)
+check("version", app.VERSION == "0.8.35R", app.VERSION)
 media = app.MediaServer(app.CACHE_DIR)
 api = app.Api(None, media)
 sent = []

@@ -97,12 +97,12 @@ function updState(s){
 function updProgress(p){updPct=p;const i=$('updPg');if(i)i.style.transform=`scaleX(${p/100})`}
 $('updBox').onclick=e=>{if(e.target.closest('[data-act=install]'))call('upd_install')};
 $('pUpd').onclick=()=>call('update_engine',false);
-$('aUpd').onclick=()=>{if(!P.update_url){toast('Add the update address first.','err');$('updUrl').focus();return}call('upd_check',false)};
+$('aUpd').onclick=()=>call('upd_check',false);
 $('updUrl').addEventListener('change',async()=>{
   const v=$('updUrl').value.trim();if(v===(P.update_url||''))return;
   const r=await call('set_pref','update_url',v);
   if(r===undefined){$('updUrl').value=P.update_url||'';return}
-  P.update_url=r;$('updUrl').value=r;toast(r?'Update address saved.':'Update address removed.','ok');if(r)call('upd_check',false);
+  P.update_url=r;$('updUrl').value=r;toast(r?'Update address saved.':'Back to the official updates (GitHub).','ok');call('upd_check',false);
 });
 $('updUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('updUrl').blur()}});
 

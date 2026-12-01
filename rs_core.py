@@ -16,7 +16,8 @@ try:  # trust the Windows certificate store (antivirus / company certificates); 
 except Exception:
     pass
 
-APP, AUTHOR, VERSION = "Resona", "aeliok", "0.8.34R"
+APP, AUTHOR, VERSION = "Resona", "aeliok", "0.8.35R"
+UPDATE_REPO = "Aeliok/Resona"          # GitHub releases: where Resona looks for new versions (Settings > Updates can override it)
 TITLE = APP
 MINI_TITLE = "Resona Mini"
 IS_WIN = os.name == "nt"
