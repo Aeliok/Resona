@@ -1,0 +1,46 @@
+# Builds Resona.exe and Resona-Setup.exe and publishes them as a GitHub release when a version tag is pushed
+# (for example: git tag -a v0.8.36R -m "notes" && git push origin v0.8.36R). Resona checks these releases for updates.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Check the version
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          grep -q "\"aeliok\", \"$want\"" rs_core.py || { echo "rs_core.py is not at version $want"; exit 1; }
+      - name: Build the page and the launcher
+        run: |
+          python3 res/build_ui.py res/ui ui.html
+          mkdir -p launcher/payload
+          cp *.py ui.html mini.html requirements.txt icon.ico icon.png launcher/payload/
+          cd launcher
+          python3 make_syso.py --ico ../icon.ico --dpi
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o ../Resona.exe .
+      - name: Build the installer
+        run: |
+          cp Resona.exe installer/payload/Resona.exe
+          cd installer
+          python3 ../launcher/make_syso.py --ico ../icon.ico --name "Resona Setup" --desc "Resona Setup" --original Resona-Setup.exe --dpi --out rsrc_windows_amd64.syso
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o ../Resona-Setup.exe .
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git for-each-ref "refs/tags/$GITHUB_REF_NAME" --format='%(contents)' > notes.md
+          printf '\nInstall: download **Resona-Setup.exe** below and run it. Settings and sign-ins are kept.\n\nSHA-256 of Resona-Setup.exe: %s\n' "$(sha256sum Resona-Setup.exe | cut -d' ' -f1)" >> notes.md
+          gh release create "$GITHUB_REF_NAME" Resona-Setup.exe --title "Resona ${GITHUB_REF_NAME#v}" --notes-file notes.md
