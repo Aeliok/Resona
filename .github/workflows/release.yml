@@ -1,10 +1,13 @@
-# Builds Resona.exe and Resona-Setup.exe and publishes them as a GitHub release when a version tag is pushed
-# (for example: git tag -a v0.8.36R -m "notes" && git push origin v0.8.36R). Resona checks these releases for updates.
+# Publishes a GitHub release with Resona-Setup.exe whenever the version in rs_core.py changes on main
+# (or when started by hand from the Actions tab). Resona checks these releases for updates.
+# The release notes are the version's entry in the changelog of README.txt.
 name: release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [rs_core.py, .github/workflows/release.yml]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,18 +15,22 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Read the version
+        id: v
+        run: |
+          ver=$(python3 -c "import re;print(re.search(r'\"aeliok\", \"([^\"]+)\"', open('rs_core.py').read()).group(1))")
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          if gh release view "v$ver" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-go@v5
+        if: steps.v.outputs.new == 'yes'
         with:
           go-version: "1.24"
-      - name: Check the version
-        run: |
-          want="${GITHUB_REF_NAME#v}"
-          grep -q "\"aeliok\", \"$want\"" rs_core.py || { echo "rs_core.py is not at version $want"; exit 1; }
-      - name: Build the page and the launcher
+      - name: Build Resona.exe
+        if: steps.v.outputs.new == 'yes'
         run: |
           python3 res/build_ui.py res/ui ui.html
           mkdir -p launcher/payload
@@ -31,16 +38,24 @@ jobs:
           cd launcher
           python3 make_syso.py --ico ../icon.ico --dpi
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o ../Resona.exe .
-      - name: Build the installer
+      - name: Build Resona-Setup.exe
+        if: steps.v.outputs.new == 'yes'
         run: |
           cp Resona.exe installer/payload/Resona.exe
           cd installer
           python3 ../launcher/make_syso.py --ico ../icon.ico --name "Resona Setup" --desc "Resona Setup" --original Resona-Setup.exe --dpi --out rsrc_windows_amd64.syso
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o ../Resona-Setup.exe .
       - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.v.outputs.new == 'yes'
         run: |
-          git for-each-ref "refs/tags/$GITHUB_REF_NAME" --format='%(contents)' > notes.md
+          ver="${{ steps.v.outputs.ver }}"
+          python3 - "$ver" > notes.md <<'PY'
+          import re, sys
+          ver = sys.argv[1]
+          text = open("README.txt", encoding="utf-8").read()
+          m = re.search(r"^  - " + re.escape(ver) + r":(.*?)(?=^  - \d|^\S|\Z)", text, re.M | re.S)
+          body = " ".join(line.strip() for line in m.group(1).splitlines()) if m else ""
+          print(body.strip() or "Resona " + ver)
+          PY
           printf '\nInstall: download **Resona-Setup.exe** below and run it. Settings and sign-ins are kept.\n\nSHA-256 of Resona-Setup.exe: %s\n' "$(sha256sum Resona-Setup.exe | cut -d' ' -f1)" >> notes.md
-          gh release create "$GITHUB_REF_NAME" Resona-Setup.exe --title "Resona ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "v$ver" Resona-Setup.exe --target "$GITHUB_SHA" --title "Resona $ver" --notes-file notes.md
