@@ -1,0 +1,12 @@
+Resona - sorgente completo
+- app.py (avvio), rs_*.py (app) e sv_*.py (servizi): backend Python (pywebview)
+- res/ui/*: sorgenti dell'interfaccia (head/style/body/app/ext/init/tail). ui.html e' il file finale che l'app carica.
+- launcher/ e installer/: Go (Resona.exe e Resona-Setup.exe)
+- tests/: test automatici
+
+PROVARE L'APP SENZA INSTALLARLA
+- Doppio clic su Avvia-anteprima.bat (oppure in VS Code: Terminal > Run Task > "Anteprima").
+  Ricostruisce ui.html e apre l'app dal sorgente. Usa la cartella .dev-data: account e impostazioni di prova
+  sono separati da quelli della Resona installata.
+- "Avvia-anteprima.bat reset" cancella i dati di prova (per ritestare un accesso da zero).
+- Ricorda: dopo ogni modifica chiudi l'app e rilancia lo script.

@@ -1,0 +1,22 @@
+# Resona - made by aeliok · © aeliok, all rights reserved.
+#
+# Python libraries used by the app. You never have to install them by hand:
+#   - Resona-Setup.exe / Resona.exe install everything (Python, FFmpeg, Deno, WebView2 and these libraries)
+#   - or run install.bat
+#   - or, if you start app.py directly, it downloads missing libraries on its own at first start
+pywebview>=5.0
+pythonnet; sys_platform == "win32"
+yt-dlp[default]
+yt-dlp-ejs
+mutagen
+pillow
+ytmusicapi
+pystray
+winrt-runtime; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
+winrt-Windows.Foundation.Collections; sys_platform == "win32"
+winrt-Windows.Media; sys_platform == "win32"
+winrt-Windows.Media.Playback; sys_platform == "win32"
+winrt-Windows.Storage; sys_platform == "win32"
+winrt-Windows.Storage.Streams; sys_platform == "win32"
+truststore

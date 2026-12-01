@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Resona</title>
+<defs>
+<mask id="mr" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#000"/><circle cx="256" cy="256" r="205.6" fill="none" stroke="#fff" stroke-width="62" stroke-dasharray="19.2 25.25" transform="rotate(-90 256 256)"/><circle cx="256" cy="256" r="205.6" fill="none" stroke="#000" stroke-width="68" stroke-dasharray="164.4 1127.4" transform="rotate(-80 256 256)"/></mask>
+<linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="260" y2="260" spreadMethod="reflect"><stop offset="0.00" stop-color="#F72585"/><stop offset="0.33" stop-color="#7209B7"/><stop offset="0.67" stop-color="#4361EE"/><stop offset="1.00" stop-color="#4CC9F0"/></linearGradient>
+
+<linearGradient id="bands" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="90" y2="-90" spreadMethod="repeat">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.7"/>
+<stop offset="0.58" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+<filter id="foil" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4" result="wave"/>
+<feDisplacementMap in="SourceGraphic" in2="wave" scale="90" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.35" result="g"/>
+<feComposite in="g" in2="warp" operator="in" result="gi"/>
+<feColorMatrix in="warp" type="saturate" values="1.3" result="sat"/><feMerge><feMergeNode in="sat"/><feMergeNode in="gi"/></feMerge>
+</filter>
+<filter id="glowO" filterUnits="userSpaceOnUse" x="-40" y="-40" width="592" height="592"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="g6" filterUnits="userSpaceOnUse" x="-80" y="-80" width="672" height="672"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="g18" filterUnits="userSpaceOnUse" x="-80" y="-80" width="672" height="672"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="bloom" filterUnits="userSpaceOnUse" x="-80" y="-80" width="672" height="672"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<circle cx="256" cy="256" r="256" fill="#0A0908"/><circle cx="256" cy="256" r="252" fill="none" stroke="url(#holo)" stroke-width="6" opacity="0.7"/>
+<g filter="url(#glowO)" opacity="0.5"><g mask="url(#mr)"><rect width="512" height="512" fill="url(#holo)"/></g></g><g mask="url(#mr)"><rect width="512" height="512" fill="url(#holo)" filter="url(#foil)"/><rect width="512" height="512" fill="url(#bands)" style="mix-blend-mode: screen"/></g><circle cx="388" cy="124" r="31" fill="#4CC9F0" filter="url(#bloom)" opacity="0.9"/><path d="M388 50 C392.4 110.7 401.3 119.6 462 124 C401.3 128.4 392.4 137.3 388 198 C383.6 137.3 374.7 128.4 314 124 C374.7 119.6 383.6 110.7 388 50 Z" fill="#4CC9F0" filter="url(#g18)"/><path d="M388 50 C392.4 110.7 401.3 119.6 462 124 C401.3 128.4 392.4 137.3 388 198 C383.6 137.3 374.7 128.4 314 124 C374.7 119.6 383.6 110.7 388 50 Z" fill="#FFFFFF" filter="url(#g6)"/><path d="M388 50 C392.4 110.7 401.3 119.6 462 124 C401.3 128.4 392.4 137.3 388 198 C383.6 137.3 374.7 128.4 314 124 C374.7 119.6 383.6 110.7 388 50 Z" fill="#FFFFFF"/><circle cx="388" cy="124" r="9" fill="#FFFFFF" filter="url(#g6)"/>
+</svg>

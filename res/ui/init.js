@@ -1,0 +1,3 @@
+
+/* ───────── start ───────── */
+applyPrefs();placeInd();wfRedraw();

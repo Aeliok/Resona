@@ -1,0 +1,11 @@
+# build outputs (rebuilt from the sources)
+*.exe
+*.syso
+launcher/payload/
+installer/payload/Resona.exe
+# local data: preview accounts/settings, editor settings, caches, test screenshots
+.dev-data/
+.vscode/
+__pycache__/
+*.pyc
+shots/

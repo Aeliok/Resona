@@ -1,0 +1,381 @@
+</style></head>
+<body data-theme="resona" data-motion="on" data-blur="on" data-side="on">
+<!-- icons: squared strokes, white; the active ones take the gradient of the app icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".55" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.5v13L8.5 12z"/><path d="M5.5 5v14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.5v13L15.5 12z"/><path d="M18.5 5v14"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5l9 10H21M3 17h3.5l2.2-2.4M12.2 9.6 15.5 7H21"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3.5 11V7h16M20.5 13v4h-16"/><path d="M17 4l3.5 3-3.5 3M7 14l-3.5 3L7 20"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 3.5 11.5V7.5l3-3H10l2 2.5 2-2.5h3.5l3 3v4z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M3.5 9.5H7l5-4v13l-5-4H3.5z"/><path d="M15.5 9c1.4 1.7 1.4 4.3 0 6M18.5 6.5c2.6 3.2 2.6 8.8 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5H7l5-4v13l-5-4H3.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><path d="M12 5h4v4h-4zM8 15h4v4H8z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2.5h9v10h-17z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.8 5.4M20 5v6h-6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l11-2V15"/><path d="M5.5 17.5H9v3H5.5zM16.5 15H20v3h-3.5z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"/><path d="M18 5v14M15 16l3 3 3-3"/></symbol>
+<symbol id="i-asc" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-desc" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17z"/><path d="M14.5 5v14"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M16 14.5v6l5-3z"/></symbol>
+<symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></symbol>
+<symbol id="i-unlink" viewBox="0 0 24 24"><path d="M9 7H5v10h4M15 7h4v10h-4M8 12h8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 7H5v10h5M14 7h5v10h-5M8.5 12h7"/></symbol>
+<symbol id="i-look" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M12 4v16M4 12h8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h2.2v2.2H8zM13.8 5H16v2.2h-2.2zM8 10.9h2.2v2.2H8zM13.8 10.9H16v2.2h-2.2zM8 16.8h2.2V19H8zM13.8 16.8H16V19h-2.2z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 9.5h8V17l-2.5 3.5h-3L8 17z"/><path d="M9.5 9.5V6.5h5v3M9.5 6.5 8 4M14.5 6.5 16 4M12 10v10.5M8 12.5H4.5M8 16H4.5M16 12.5h3.5M16 16h3.5"/></symbol>
+<symbol id="i-s-soundcloud" viewBox="0 0 24 24"><path d="M4.5 14v3M8 11v6M11.5 7v10M15 9.5V17M18.5 12.5V17"/></symbol>
+<symbol id="i-s-ytmusic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 8.7v6.6l5.6-3.3z"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <header class="top glass">
+    <div class="brand">
+      <div class="bn"><b class="d">Resona</b><small>© aeliok</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="get">Download</button>
+      <button class="tab" data-view="dl">Downloaded<span class="n" id="cDl">0</span></button>
+      <button class="tab" data-view="vid" id="tVid">Video<span class="n" id="cVid">0</span></button>
+      <button class="tab" data-view="my">My Music<span class="n" id="cMy">0</span></button>
+      <button class="tab" data-view="ac" id="tAc">Accounts<span class="n" id="cAc" hidden>0</span></button>
+      <i class="ind" id="ind"></i>
+    </nav>
+    <div class="top-r">
+    <div class="stat"><i class="dot" id="led"></i><span id="stat">Ready</span></div>
+    <button class="chip upd" id="updChip" hidden title="A new version of Resona is ready">Update</button>
+    <button class="chip" id="fmtChip" title="Download format and quality">MP3 · 320K</button>
+    <button class="sq dbg" id="dbgBtn" aria-label="Debug" title="Debug: collect the errors in one report (Ctrl+Shift+D)"><svg class="i"><use href="#i-bug"/></svg><i class="bdg" id="dbgBdg" hidden></i></button>
+    <button class="sq" id="gear" aria-label="Settings" title="Settings"><svg class="i"><use href="#i-sliders"/></svg></button>
+    </div>
+  </header>
+
+  <div class="dlg" id="pop" aria-hidden="true">
+    <section class="pop-box glass" role="dialog" aria-modal="true" aria-label="Settings">
+      <nav class="pop-nav" id="popNav">
+        <div class="pop-h"><b class="d">Settings</b></div>
+        <button data-p="look" class="on"><svg class="i"><use href="#i-look"/></svg>Appearance</button>
+        <button data-p="play"><svg class="i"><use href="#i-play"/></svg>Playback</button>
+        <button data-p="dl"><svg class="i"><use href="#i-download"/></svg>Downloads</button>
+        <button data-p="ext"><svg class="i"><use href="#i-link"/></svg>External players</button>
+        <button data-p="sys"><svg class="i"><use href="#i-side"/></svg>System</button>
+        <button data-p="upd"><svg class="i"><use href="#i-refresh"/></svg>Updates &amp; storage<i class="nb" id="nbUpd" hidden></i></button>
+        <button data-p="debug"><svg class="i"><use href="#i-bug"/></svg>Debug<i class="nb err" id="nbDbg" hidden></i></button>
+        <button data-p="about"><svg class="i"><use href="#i-disc"/></svg>About</button>
+      </nav>
+      <div class="pop-main" id="popMain">
+        <button class="sq sm pop-x" id="popX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+
+        <div class="pane" data-p="look">
+          <div class="pane-h"><h3 class="d">Appearance</h3><p>Colours and motion of the whole app.</p></div>
+          <div class="sec lb">Theme</div>
+          <div class="themes" id="themes"></div>
+          <div class="sec lb">Interface</div>
+          <button class="tgl" role="switch" data-k="motion"><span>Animations<small>Smooth transitions across the app</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="blur"><span>Glass blur<small>Frosted header, player bar and menus</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="sidebar"><span>Now playing panel<small>Side panel with cover, details and queue</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="round_cov"><span>Round covers<small>Shows the covers as circles instead of rounded squares</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="rest_bar"><span>Shrink the player bar when idle<small>While you do not touch the mouse the bar folds down to a thin strip; move the mouse to the bottom and it opens again</small></span><i class="sw"></i></button>
+        </div>
+
+        <div class="pane" data-p="play" hidden>
+          <div class="pane-h"><h3 class="d">Playback</h3><p>How one track leads into the next.</p></div>
+          <div class="sec lb">Between tracks</div>
+          <button class="tgl" role="switch" data-k="gapless"><span>Gapless playback<small>The next track is loaded in advance and starts the moment this one ends</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="trim"><span>Skip silence at the start and end<small>Cuts the silent seconds that some files carry before and after the music</small></span><i class="sw"></i></button>
+          <div class="set-row"><div class="set-l"><span>Crossfade</span><small>Fades one track out while the next fades in</small></div>
+            <div class="rng"><div class="sk" id="skXf" role="slider" tabindex="0" aria-label="Crossfade seconds"><i class="sk-t"></i><i class="sk-f"></i><div class="sk-hw"><i class="sk-h"></i></div></div><b id="vXf">Off</b></div></div>
+          <div class="sec lb">Volume</div>
+          <button class="tgl" role="switch" data-k="norm"><span>Normalize volume<small>Loud tracks are turned down to the same level as the rest. Quiet ones are left alone.</small></span><i class="sw"></i></button>
+          <div class="set-row" id="rowNorm"><div class="set-l"><span>Level</span><small>Lower = quieter overall</small></div>
+            <div class="seg" id="sNorm"><button data-v="quiet">Quiet</button><button data-v="normal">Normal</button><button data-v="loud">Loud</button></div></div>
+          <div class="sec lb">Player</div>
+          <button class="tgl" role="switch" data-k="mini" id="tglMini"><span>Mini player when minimized<small>Floating player above other windows. Drag it to move it, pull its edges to resize.</small></span><i class="sw"></i></button>
+          <button class="btn sub" id="miniReset" hidden>Reset mini player position and size</button>
+        </div>
+
+        <div class="pane" data-p="dl" hidden>
+          <div class="pane-h"><h3 class="d">Downloads</h3><p>Format, folder and how many tracks are downloaded together.</p></div>
+          <div class="sec lb">Audio</div>
+          <div class="stk">
+            <div class="seg" id="sFmt"><button data-v="mp3">MP3</button><button data-v="m4a">M4A</button><button data-v="flac">FLAC</button></div>
+            <div class="seg" id="sQ"><button data-v="320">320</button><button data-v="256">256</button><button data-v="192">192</button><button data-v="128">128</button></div>
+          </div>
+          <button class="tgl" role="switch" data-k="square"><span>Square cover (1:1)<small>Crops the embedded cover to a square</small></span><i class="sw"></i></button>
+          <div class="sec lb">Video</div>
+          <div class="stk">
+            <div class="seg" id="sVres"><button data-v="best">Best</button><button data-v="2160">4K</button><button data-v="1440">1440p</button><button data-v="1080">1080p</button><button data-v="720">720p</button><button data-v="480">480p</button><button data-v="360">360p</button></div>
+            <div class="seg" id="sVfmt"><button data-v="mp4">MP4</button><button data-v="mkv">MKV</button><button data-v="webm">WEBM</button></div>
+          </div>
+          <button class="tgl" role="switch" data-k="vid_audio"><span>Include the sound<small>Off: the video is saved without audio (when the site offers it separately)</small></span><i class="sw"></i></button>
+          <div class="path"><svg class="i"><use href="#i-folder"/></svg><span id="pVidFolder" title="">…</span></div>
+          <div class="two"><button class="btn sub" id="pVidPick">Change video folder</button><button class="btn sub" id="pVidOpen">Open</button></div>
+          <div class="sec lb">Speed</div>
+          <div class="set-row"><div class="set-l"><span>Downloads at the same time</span><small>From 1 to 20. More is faster on a good connection, but sites may slow you down.</small></div>
+            <div class="rng"><div class="sk" id="skPar" role="slider" tabindex="0" aria-label="Simultaneous downloads"><i class="sk-t"></i><i class="sk-f"></i><div class="sk-hw"><i class="sk-h"></i></div></div><b id="vPar">3</b></div></div>
+          <div class="sec lb">Folder</div>
+          <div class="path"><svg class="i"><use href="#i-folder"/></svg><span id="pFolder" title="">…</span></div>
+          <div class="two"><button class="btn sub" id="pPick">Change</button><button class="btn sub" id="pOpen">Open</button></div>
+          <button class="tgl" role="switch" data-k="open_when_done"><span>Open the folder when done</span><i class="sw"></i></button>
+        </div>
+
+        <div class="pane" data-p="ext" hidden>
+          <div class="pane-h"><h3 class="d">External players</h3><p>Sign in to listen to your SoundCloud and YouTube Music library inside Resona.</p></div>
+          <div class="ac-cards ext" id="setCards"></div>
+          <div class="ac-setup ext" id="setSvc" data-svc=""></div>
+        </div>
+
+        <div class="pane" data-p="sys" hidden>
+          <div class="pane-h"><h3 class="d">System</h3><p>How Resona behaves on your PC.</p></div>
+          <div class="sec lb">Notification area</div>
+          <button class="tgl" role="switch" data-k="smtc"><span>Windows media controls<small>Title, cover and buttons in the volume flyout, on the lock screen and for apps like Wallpaper Engine or YASB</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="tray" id="tglTray"><span>Tray icon<small>Icon next to the clock with Show, Play / Pause, Previous, Next and Quit</small></span><i class="sw"></i></button>
+          <button class="tgl" role="switch" data-k="close_tray" id="tglCloseTray"><span>Keep playing when the window is closed<small>The close button hides Resona in the tray. Quit from the tray menu.</small></span><i class="sw"></i></button>
+        </div>
+
+        <div class="pane" data-p="upd" hidden>
+          <div class="pane-h"><h3 class="d">Updates &amp; storage</h3><p>Keep the app and the download engine current.</p></div>
+          <div class="sec lb">Download engine (yt-dlp)</div>
+          <div class="kv"><span>Installed</span><b id="vEng">—</b><span class="grow"></span><button class="btn sub" id="pUpd"><svg class="i"><use href="#i-refresh"/></svg>Check now</button></div>
+          <button class="tgl" role="switch" data-k="auto_ytdlp"><span>Update automatically<small>Checks once a day and installs quietly. Used after the next start.</small></span><i class="sw"></i></button>
+          <div class="dots"><span><i id="dFF"></i>FFmpeg</span><span><i id="dDeno"></i>Deno</span></div>
+          <div class="sec lb">Resona</div>
+          <div class="kv"><span>Version</span><b id="vApp">__VERSION__</b><span class="grow"></span><button class="btn sub" id="aUpd"><svg class="i"><use href="#i-refresh"/></svg>Check now</button></div>
+          <div class="upd-box" id="updBox" hidden></div>
+          <button class="tgl" role="switch" data-k="auto_app"><span>Update automatically<small>Downloads new versions in the background. You choose when to restart into them.</small></span><i class="sw"></i></button>
+          <div class="set-row col"><div class="set-l"><span>Update address</span><small>Where Resona looks for new versions: a GitHub repository (owner/name) or the https address of a latest.json.</small></div>
+            <input class="ac-in" id="updUrl" placeholder="owner/repo   or   https://…/latest.json" spellcheck="false" autocomplete="off"></div>
+          <div class="sec lb">Storage</div>
+          <div class="kv"><span>Cover &amp; waveform cache</span><b id="vCache">—</b><span class="grow"></span><button class="btn sub" id="pClear">Clear</button></div>
+        </div>
+
+        <div class="pane" data-p="debug" hidden>
+          <div class="pane-h"><h3 class="d">Debug</h3><p>Something does not work? Press the button: Resona gathers the errors it saw, its log and a few system details into one report that you can send to the developer.</p></div>
+          <div class="dbg-sum" id="dbgSum"><i></i><span id="dbgSumT">No errors captured since Resona started.</span></div>
+          <div class="dbg-acts">
+            <button class="btn pri" id="dbgGo"><svg class="i"><use href="#i-bug"/></svg><span>Collect report</span></button>
+            <button class="btn sub" id="dbgCopy" disabled><svg class="i"><use href="#i-copy"/></svg>Copy again</button>
+            <button class="btn sub" id="dbgShow" disabled><svg class="i"><use href="#i-folder"/></svg>Show file</button>
+          </div>
+          <p class="dbg-note" id="dbgNote">The report is copied to the clipboard and saved as a text file. Passwords, tokens, cookies, e-mail addresses and your Windows user name are removed. Read it below before you send it.</p>
+          <textarea class="ac-in dbg-txt" id="dbgTxt" readonly spellcheck="false" placeholder="The report appears here."></textarea>
+          <div class="sec lb">Tools</div>
+          <div class="kv"><span>Reports folder</span><b class="dbg-dir" id="dbgDir">—</b><span class="grow"></span><button class="btn sub" id="dbgFolder">Open</button></div>
+          <div class="kv"><span>Errors captured</span><b id="dbgN">0</b><span class="grow"></span><button class="btn sub" id="dbgClr">Clear</button></div>
+          <div class="kv"><span>Check that it works</span><span class="grow"></span><button class="btn sub" id="dbgTest">Add a test error</button></div>
+        </div>
+
+        <div class="pane" data-p="about" hidden>
+          <div class="pane-h"><h3 class="d">About</h3></div>
+          <div class="credit"><b class="d">Resona <span id="vApp2">__VERSION__</span></b>Made by aeliok · © aeliok<br>Exclusive property. All rights reserved.<br>Use Resona only with content you have the right to download.<br><br><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> ±5 s · <kbd>M</kbd> mute · <kbd>Ctrl</kbd>+<kbd>F</kbd> search · <kbd>Esc</kbd> close</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="menu glass" id="menu" role="menu"></div>
+
+  <main class="main" id="main">
+    <section class="view in" id="v-get">
+      <div class="compose box" id="compose" data-mode="music">
+        <div class="lb">01 — Links</div>
+        <h1 class="d">Paste. <br>Download. <br><em id="goEm">Listen.</em></h1>
+        <div class="seg modeseg" id="qMode" role="tablist" aria-label="What to download"><button data-v="music">Music</button><button data-v="video">Video</button></div>
+        <p class="sub" id="goSub">YouTube, SoundCloud and Spotify, playlists included. The cover art stays inside the file.</p>
+        <div class="ta"><textarea id="links" spellcheck="false" placeholder="https://youtube.com/…&#10;https://soundcloud.com/…&#10;https://open.spotify.com/track/…"></textarea></div>
+        <div class="srcs" id="srcsM"><i data-s="youtube">YouTube</i><i data-s="soundcloud">SoundCloud</i><i data-s="spotify">Spotify</i></div>
+        <div class="srcs" id="srcsV"><i data-s="youtube">YouTube</i><i data-s="vimeo">Vimeo</i><i data-s="behance">Behance</i><i data-s="tiktok">TikTok</i><i data-s="x">X</i><i data-s="more">and more</i></div>
+        <div class="actions">
+          <span class="count" id="count">0 links</span>
+          <button class="go" id="go"><i class="fl"></i><svg class="i"><use href="#i-download"/></svg><span id="goT">Download</span></button>
+          <button class="stop" id="stop" hidden>Cancel</button>
+        </div>
+        <div class="quick q-music"><button id="qFmt" title="Audio quality">MP3 · 320K</button><button id="qDir" title="Download folder">…</button></div>
+        <div class="quick q-video"><button id="vRes" title="Highest resolution to download">Up to 1080p</button><button id="vFmt" title="Video file type">MP4</button><button id="vSnd" title="Include the sound">With sound</button><button id="vDir" title="Video folder">…</button></div>
+      </div>
+      <div class="queue box">
+        <div class="qh"><span class="lb">02 — Queue</span><span class="sum" id="sum"></span><button class="txt-btn" id="clear">Clear</button></div>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-dl" hidden>
+      <div class="vh"><div><p id="dlSub">0 tracks</p></div><div class="grow"></div>
+        <button class="btn" id="dlClear"><svg class="i"><use href="#i-x"/></svg>Clear list</button>
+        <button class="btn" id="dlOpen"><svg class="i"><use href="#i-folder"/></svg>Open folder</button></div>
+      <div class="scanbar" id="dlScan"><i></i></div>
+      <div class="vt glass" id="dlBar">
+        <div class="seg" data-role="scope"><button data-v="all" class="on">All</button><button data-v="fav">Favorites</button></div>
+        <label class="field"><svg class="i"><use href="#i-search"/></svg><input data-role="q" placeholder="Search" autocomplete="off"></label>
+        <button class="btn" data-role="sort"><svg class="i"><use href="#i-sort"/></svg><span>Date added</span></button>
+        <button class="sq" data-role="dir" aria-label="Sort direction" title="Sort direction"><svg class="i"><use href="#i-desc"/></svg></button>
+        <div class="grow"></div>
+        <div class="seg" data-role="view"><button data-v="grid" aria-label="Grid"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" aria-label="List"><svg class="i"><use href="#i-list"/></svg></button></div>
+      </div>
+      <div class="vbox" id="vb-dl"></div>
+      <div class="empty" id="dlEmpty" hidden></div>
+    </section>
+
+    <section class="view" id="v-vid" hidden>
+      <div class="vh"><div><p id="vidSub">0 videos</p></div><div class="grow"></div>
+        <button class="btn" id="vidGet"><svg class="i"><use href="#i-download"/></svg>Download a video</button>
+        <button class="btn" id="vidOpenDir"><svg class="i"><use href="#i-folder"/></svg>Open folder</button>
+        <button class="sq" id="vidRef" aria-label="Refresh" title="Refresh the list"><svg class="i"><use href="#i-refresh"/></svg></button></div>
+      <div class="vt glass" id="vidBar">
+        <label class="field"><svg class="i"><use href="#i-search"/></svg><input id="vidQ" placeholder="Search videos" autocomplete="off"></label>
+        <button class="btn" id="vidSort"><svg class="i"><use href="#i-sort"/></svg><span>Date added</span></button>
+        <button class="sq" id="vidDir" aria-label="Sort direction" title="Newest first / oldest first"><svg class="i"><use href="#i-desc"/></svg></button>
+        <div class="grow"></div>
+        <span class="ac-cnt" id="vidCnt"></span>
+      </div>
+      <div class="vid-grid" id="vidGrid"></div>
+      <div class="empty" id="vidEmpty" hidden></div>
+    </section>
+
+    <section class="view" id="v-my" hidden>
+      <div class="vh"><div><p id="mySub">0 tracks</p></div><div class="grow"></div>
+        <button class="btn pri" id="myPlay"><svg class="i f"><use href="#i-play"/></svg>Play all</button>
+        <button class="btn" id="myShuf"><svg class="i"><use href="#i-shuffle"/></svg>Shuffle</button>
+        <button class="btn" id="myFolders"><svg class="i"><use href="#i-folder"/></svg><span id="myFoldersT">Folders</span></button>
+        <button class="sq" id="myScan" aria-label="Rescan" title="Rescan folders"><svg class="i"><use href="#i-refresh"/></svg></button></div>
+      <div class="scanbar" id="myScanBar"><i></i></div>
+      <div class="vt glass" id="myBar">
+        <div class="seg" data-role="scope"><button data-v="all" class="on">All</button><button data-v="fav">Favorites</button></div>
+        <label class="field"><svg class="i"><use href="#i-search"/></svg><input data-role="q" placeholder="Search title, artist, album" autocomplete="off"></label>
+        <button class="btn" data-role="sort"><svg class="i"><use href="#i-sort"/></svg><span>Date added</span></button>
+        <button class="sq" data-role="dir" aria-label="Sort direction" title="Sort direction"><svg class="i"><use href="#i-desc"/></svg></button>
+        <button class="btn" data-role="dirf" hidden><svg class="i"><use href="#i-folder"/></svg><span>All folders</span></button>
+        <div class="fchips" data-role="fmts"></div>
+        <div class="grow"></div>
+        <div class="seg" data-role="view"><button data-v="grid" aria-label="Grid"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" aria-label="List"><svg class="i"><use href="#i-list"/></svg></button></div>
+      </div>
+      <div class="vbox" id="vb-my"></div>
+      <div class="empty" id="myEmpty" hidden></div>
+    </section>
+
+    <section class="view" id="v-ac" hidden>
+      <div class="vh"><div><p id="acSub">Connect your music services</p></div><div class="grow"></div>
+        <button class="btn pri" id="acPlay" hidden><svg class="i f"><use href="#i-play"/></svg>Play all</button>
+        <button class="btn" id="acShuf" hidden><svg class="i"><use href="#i-shuffle"/></svg>Shuffle</button>
+        <button class="btn" id="acDl" hidden><svg class="i"><use href="#i-download"/></svg>Download</button>
+        <button class="sq" id="acRef" hidden aria-label="Refresh" title="Reload from the service"><svg class="i"><use href="#i-refresh"/></svg></button>
+        <button class="sq" id="acOut" hidden aria-label="Disconnect" title="Disconnect this account"><svg class="i"><use href="#i-unlink"/></svg></button></div>
+      <div class="ac-cards" id="acCards"></div>
+      <div class="ac-setup box" id="acSetup" hidden></div>
+      <div id="acLib" hidden>
+        <div class="scanbar" id="acScan"><i></i></div>
+        <div class="vt glass" id="acBar">
+          <button class="btn sub" id="acColl"><svg class="i"><use href="#i-disc"/></svg><span id="acCollT">Choose a list</span><svg class="i"><use href="#i-down"/></svg></button>
+          <label class="field flt"><svg class="i"><use href="#i-filter"/></svg><input id="acQ" placeholder="Filter this list" autocomplete="off"></label>
+          <div class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="acFind" placeholder="Search the service" autocomplete="off" spellcheck="false"><button class="sgo" id="acFindGo" title="Search the whole service (Enter)">Search</button></div>
+          <button class="sq" id="acRev" aria-label="Reverse order" title="Reverse the order of this list (newest first / oldest first)"><svg class="i"><use href="#i-sort"/></svg></button>
+          <span class="ac-cnt" id="acCnt"></span>
+          <div class="grow"></div>
+          <div class="seg" id="acViewSeg"><button data-v="grid" aria-label="Grid"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" aria-label="List"><svg class="i"><use href="#i-list"/></svg></button></div>
+        </div>
+        <div class="vbox" id="vb-ac"></div>
+        <div class="empty" id="acEmpty" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" id="side" aria-label="Now playing">
+    <div id="sideIdle" class="sp box"><div class="s-idle"><svg class="i" style="font-size:44px;stroke-width:1.3"><use href="#i-disc"/></svg>Nothing playing<br>Pick a track to begin</div></div>
+    <div id="sideBody" hidden>
+      <div class="sp sp-now box">
+        <div class="sp-bg" aria-hidden="true"><div class="sp-ribs" id="sBg" style="--n:9"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div><i class="sp-shade"></i></div>
+        <div class="sp-h"><span class="lb">Now playing</span><button class="sq sm" id="sideClose" aria-label="Hide panel"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="s-cov cov ring" id="sCov" title="Open full-screen player"><svg class="i"><use href="#i-music"/></svg></div>
+        <div class="s-tt"><div><h3 class="d" id="sT">—</h3><span id="sA">—</span></div><button class="heart" id="sFav" aria-label="Favorite"><svg class="i"><use href="#i-heart"/></svg></button></div>
+        <div class="s-acts">
+          <button class="btn pri" id="sDlBtn" hidden><svg class="i"><use href="#i-download"/></svg><span>Download</span></button>
+        </div>
+      </div>
+      <div class="sp box"><div class="sp-h"><span class="lb">Details</span></div><div id="sDl"></div><button class="btn sub" id="sReveal"><svg class="i"><use href="#i-folder"/></svg>Show in folder</button></div>
+      <div class="sp box"><div class="sp-h"><span class="lb">Next in queue</span><span class="sp-r"><button class="txt-btn" id="sQAll">Show all</button></span></div><div id="sQl"></div></div>
+      <div class="sp box" id="sMore"><div class="sp-h"><span class="lb" id="sMoreT">More from this artist</span></div><div id="sMl"></div></div>
+    </div>
+  </aside>
+
+  <footer class="bar glass off" id="bar">
+    <div class="sk" id="skBar" role="slider" tabindex="0" aria-label="Position"><i class="sk-t"></i><i class="sk-f"></i><div class="sk-hw"><i class="sk-h"></i></div></div>
+    <div class="b-info" id="bInfo" role="button" tabindex="0" aria-label="Open the full-screen player">
+      <div class="cov" id="bCov"><svg class="i"><use href="#i-music"/></svg><span class="xp"><svg class="i"><use href="#i-up"/></svg></span></div>
+      <div class="tx"><b id="bT">Nothing playing</b><span id="bA">Pick a track to begin</span></div>
+    </div>
+    <div class="b-ctl">
+      <button class="ic" id="bShuf" aria-label="Shuffle" title="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
+      <button class="ic" id="bPrev" aria-label="Previous" title="Previous"><svg class="i f"><use href="#i-prev"/></svg></button>
+      <button class="play" id="bPlay" aria-label="Play / pause"><svg class="i f pl"><use href="#i-play"/></svg><svg class="i f pp"><use href="#i-pause"/></svg></button>
+      <button class="ic" id="bNext" aria-label="Next" title="Next"><svg class="i f"><use href="#i-next"/></svg></button>
+      <button class="ic" id="bRep" aria-label="Repeat" title="Repeat"><svg class="i"><use href="#i-repeat"/></svg><b class="one">1</b></button>
+      <span class="time"><b id="tCur">0:00</b> / <span id="tDur">0:00</span></span>
+    </div>
+    <div class="b-right">
+      <button class="heart" id="bFav" aria-label="Favorite" title="Favorite"><svg class="i"><use href="#i-heart"/></svg></button>
+      <button class="ic" id="bMute" aria-label="Volume"><svg class="i" id="volI"><use href="#i-vol"/></svg></button>
+      <div class="sk vol" id="skVol" role="slider" tabindex="0" aria-label="Volume"><i class="sk-t"></i><i class="sk-f"></i><div class="sk-hw"><i class="sk-h"></i></div></div>
+      <button class="ic" id="bSleep" aria-label="Sleep timer" title="Sleep timer"><svg class="i"><use href="#i-moon"/></svg><b class="bdg" id="bSleepT" hidden></b></button>
+      <button class="ic" id="bSide" aria-label="Now playing panel" title="Now playing panel"><svg class="i"><use href="#i-side"/></svg></button>
+      <button class="ic" id="bOpen" aria-label="Full-screen player" title="Full-screen player"><svg class="i"><use href="#i-up"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<!-- full-screen player -->
+<section class="np" id="np" aria-hidden="true" tabindex="-1">
+  <div class="np-bg" id="npBg"></div>
+  <div class="np-glow" id="npGlow"></div>
+  <div class="np-top">
+    <button class="sq" id="npClose" aria-label="Close the player"><svg class="i"><use href="#i-down"/></svg></button>
+    <span class="lb np-state"><i class="eqb"><i></i><i></i><i></i><i></i></i><span id="npState">Paused</span></span>
+    <span style="width:38px"></span>
+  </div>
+  <div class="np-body">
+    <div class="np-covwrap"><div class="np-cwrap ring"><div class="np-cover cov" id="npCov"><svg class="i"><use href="#i-music"/></svg></div></div></div>
+    <div class="np-info">
+      <span class="in lb" style="--i:0" id="npFmt">MP3</span>
+      <h2 class="in d" style="--i:1" id="npT">Nothing playing</h2>
+      <p class="in np-a" style="--i:2" id="npA">—</p>
+      <div class="in wf" style="--i:3" id="wf" role="slider" tabindex="0" aria-label="Position"><canvas class="wf-b" id="wfB"></canvas><canvas class="wf-f" id="wfF"></canvas><i class="wf-cur" id="wfCur"></i><i class="wf-ph"></i><i class="wf-tip" id="wfTip">0:00</i></div>
+      <div class="in np-times" style="--i:3"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+      <div class="in np-ctl" style="--i:4">
+        <button class="ic" id="nShuf" aria-label="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
+        <button class="ic" id="nPrev" aria-label="Previous"><svg class="i f"><use href="#i-prev"/></svg></button>
+        <button class="play" id="nPlay" aria-label="Play / pause"><svg class="i f pl"><use href="#i-play"/></svg><svg class="i f pp"><use href="#i-pause"/></svg></button>
+        <button class="ic" id="nNext" aria-label="Next"><svg class="i f"><use href="#i-next"/></svg></button>
+        <button class="ic" id="nRep" aria-label="Repeat"><svg class="i"><use href="#i-repeat"/></svg><b class="one">1</b></button>
+      </div>
+      <div class="in np-sub" style="--i:5">
+        <button class="heart" id="nFav" aria-label="Favorite"><svg class="i"><use href="#i-heart"/></svg></button>
+        <button class="ic" id="nMute" aria-label="Volume"><svg class="i" id="nVolI"><use href="#i-vol"/></svg></button>
+        <div class="sk vol" id="skVol2" role="slider" tabindex="0" aria-label="Volume"><i class="sk-t"></i><i class="sk-f"></i><div class="sk-hw"><i class="sk-h"></i></div></div>
+        <button class="ic" id="nDl" aria-label="Download this track" title="Download this track" hidden><svg class="i"><use href="#i-download"/></svg></button>
+        <button class="ic" id="nSleep" aria-label="Sleep timer" title="Sleep timer"><svg class="i"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<audio id="audio" preload="metadata"></audio>
+<div class="toast glass" id="toast"></div>
+
+<script>
