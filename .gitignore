@@ -9,3 +9,4 @@ installer/payload/Resona.exe
 __pycache__/
 *.pyc
 shots/
+*.log
