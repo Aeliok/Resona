@@ -2,7 +2,7 @@
 # Resona — made by aeliok · © aeliok, all rights reserved.
 # Generates rsrc_windows_amd64.syso: icon, manifest and version information inside the .exe (Go links .syso files by itself).
 # Usage: python3 make_syso.py --ico ../icon.ico [--out rsrc_windows_amd64.syso] [--name Resona] [--desc "..."] [--original Resona.exe]
-#                              [--version 0.8.35.0] [--product-version 0.8.35R] [--dpi]
+#                              [--version 0.8.36.0] [--product-version 0.8.36R] [--dpi]
 import struct
 import xml.dom.minidom
 
@@ -147,8 +147,8 @@ def main():
     ap.add_argument("--name", default="Resona")
     ap.add_argument("--desc", default="Resona")
     ap.add_argument("--original", default="Resona.exe")
-    ap.add_argument("--version", default="0.8.35.0")
-    ap.add_argument("--product-version", default="0.8.35R")
+    ap.add_argument("--version", default="0.8.36.0")
+    ap.add_argument("--product-version", default="0.8.36R")
     ap.add_argument("--dpi", action="store_true", help="declare per-monitor DPI awareness (for windows drawn by the program itself)")
     a = ap.parse_args()
     global VERSION, STRINGS

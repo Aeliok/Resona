@@ -1,12 +1,33 @@
 # Resona — made by aeliok · © aeliok, all rights reserved.
 """SoundCloud account: sign-in token, likes, playlists, search."""
+import base64
+import json
 import re
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from sv_base import AuthError, PAGE, Provider, SEARCH_MAX, ServiceError, http_json, http_text
+from sv_base import AuthError, PAGE, Provider, SEARCH_MAX, ServiceError, _log, http_json, http_text
 from sv_browser import BrowserLogin
+
+# Since SoundCloud's new sign-in the web token is a JWT that lasts about a day; the site renews it with the
+# single-use oauth_refresh_token cookie at this address. Resona does the same, so the account stays connected.
+TOKEN_URL = "https://secure.soundcloud.com/oauth/token"
+RENEW_BEFORE = 600                      # seconds before the token expires
+KEEPALIVE = 1200                        # how often the background check runs
+
+
+def _claims(tok):
+    """The claims of a JWT token ({} for an old-style token, which does not expire)."""
+    parts = str(tok or "").split(".")
+    if len(parts) != 3:
+        return {}
+    try:
+        j = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
+    except (ValueError, TypeError):
+        return {}
+    return j if isinstance(j, dict) else {}
 
 
 # ---------- SoundCloud ----------
@@ -22,6 +43,8 @@ class SoundCloud(BrowserLogin, Provider):
         super().__init__(hub)
         self._cursor = {}
         self._lock = threading.Lock()
+        self._tok_lock = threading.Lock()
+        threading.Thread(target=self._keepalive, daemon=True).start()
 
     def connected(self):
         c = self.cfg()
@@ -39,8 +62,9 @@ class SoundCloud(BrowserLogin, Provider):
         return any(c["name"] == "oauth_token" and c["value"] for c in cookies)
 
     def finish(self, cookies):
+        val = {c["name"]: c["value"] for c in cookies if c["name"] in ("oauth_token", "oauth_refresh_token") and c["value"]}
         try:
-            self._finish(next(c["value"] for c in cookies if c["name"] == "oauth_token" and c["value"]))
+            self._finish(val["oauth_token"], val.get("oauth_refresh_token", ""))
         except AuthError:
             self.save({})               # SoundCloud also hands guests a token: do not keep one that is not signed in
             raise
@@ -50,11 +74,12 @@ class SoundCloud(BrowserLogin, Provider):
         link = re.search(r"(?:^|//)(?:www\.|m\.)?soundcloud\.com/([\w\-]+)(?:[/?#].*)?$", t)
         if link:
             return self._public_profile(link.group(1))
-        m = re.search(r"oauth_token=([^;\s]+)", t)
+        m = re.search(r"(?<![\w-])oauth_token=([^;\s]+)", t)
+        r = re.search(r"oauth_refresh_token=([^;\s]+)", t)
         tok = m.group(1) if m else t.strip().strip('"')
         if not re.fullmatch(r"[\w.\-~+/=%]{12,}", tok):
             raise ServiceError("Paste your profile link (soundcloud.com/your-name) or the oauth_token value.")
-        self._finish(tok)
+        self._finish(tok, r.group(1) if r else "")
 
     def _public_profile(self, handle):
         """No sign-in: the public likes and playlists of a profile are readable with the site's own client id."""
@@ -72,13 +97,65 @@ class SoundCloud(BrowserLogin, Provider):
                    "user": j.get("username") or handle})
         self.expired = False
 
-    def _finish(self, token):
-        self.save({"token": token})
+    def _finish(self, token, refresh=""):
+        self.save({"token": token, "refresh": refresh})
         self.expired = False
         me = self._get("/me")
         c = self.cfg()
         c.update(uid=me.get("id"), user=me.get("username") or me.get("permalink") or "SoundCloud")
         self.save(c)
+
+    # --- keeping the sign-in alive ---
+    def _renew(self, old):
+        """Swaps the refresh token for a new token (and a new refresh token: each one works once).
+        Returns the new token, or None when SoundCloud refuses (the user has to sign in again).
+        A network error is raised as it is: the session is kept and tried again later."""
+        with self._tok_lock:
+            c = self.cfg()
+            if c.get("token") != old:
+                return c.get("token")           # another request renewed it meanwhile
+            ref = c.get("refresh")
+            if not ref:
+                return None
+            try:
+                j = http_json(TOKEN_URL, data={"client_id": _claims(old).get("client_id") or self.client_id(),
+                                               "grant_type": "refresh_token", "refresh_token": ref})
+            except ServiceError as e:
+                if e.status in (400, 401, 403):
+                    _log.warning("SoundCloud refused to renew the sign-in (HTTP %s).", e.status)
+                    return None
+                raise
+            if not isinstance(j, dict) or not j.get("access_token"):
+                return None
+            c = self.cfg()
+            c.update(token=j["access_token"], refresh=j.get("refresh_token") or ref)
+            self.save(c)                         # store the new refresh token at once: the old one is used up
+            self.expired = False
+            return c["token"]
+
+    def _fresh(self, tok):
+        """The token to use now: renewed first when it expires within a few minutes."""
+        exp = _claims(tok).get("exp")
+        if not exp or exp - time.time() > RENEW_BEFORE:
+            return tok
+        new = self._renew(tok)
+        if new:
+            return new
+        if exp < time.time():
+            self.expired = True
+            raise AuthError("SoundCloud session expired. Sign in again.")
+        return tok
+
+    def _keepalive(self):
+        """Renews the token in the background, so the account stays connected while Resona is open."""
+        while True:
+            time.sleep(KEEPALIVE)
+            tok = self.cfg().get("token")
+            if tok and not self.expired:
+                try:
+                    self._fresh(tok)
+                except ServiceError:
+                    pass                         # offline or refused: the next request reports it
 
     # --- API ---
     def client_id(self, force=False):
@@ -104,6 +181,8 @@ class SoundCloud(BrowserLogin, Provider):
         tok = c.get("token")
         if not tok and not (c.get("public") and c.get("uid")):
             raise AuthError("Connect SoundCloud first.")
+        if tok:
+            tok = self._fresh(tok)
         for attempt in (0, 1):
             q = dict(params or {})
             if path_or_url.startswith("http"):
@@ -118,7 +197,9 @@ class SoundCloud(BrowserLogin, Provider):
                                  headers={"Authorization": "OAuth " + tok} if tok else None)
             except ServiceError as e:
                 if e.status in (401, 403) and attempt == 0:
-                    continue          # maybe the client id rotated: fetch a fresh one and retry
+                    if tok and _claims(tok):
+                        tok = self._renew(tok) or tok   # the token may have run out early: renew it
+                    continue          # maybe the client id rotated too: fetch a fresh one and retry
                 if e.status in (401, 403):
                     self.expired = True
                     raise AuthError("SoundCloud session expired. Sign in again.")
@@ -223,5 +304,9 @@ class SoundCloud(BrowserLogin, Provider):
         t = {"url": meta.get("web") or f"https://api.soundcloud.com/tracks/{meta['nid']}"}
         tok = self.cfg().get("token")
         if tok:
+            try:
+                tok = self._fresh(tok)
+            except ServiceError:
+                pass                             # play without the account if it cannot be renewed
             t["opts"] = {"username": "oauth", "password": tok}
         return t

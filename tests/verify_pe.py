@@ -38,12 +38,12 @@ for path, want_desc in (("build2/Resona.exe", "Resona"), ("build2/Resona-Setup.e
     scores = [0 if x else 99 for x in same]
     print("   version:", ver.get("FileVersion"), ver.get("ProductVersion"), "|", ver.get("FileDescription"), "|", ver.get("OriginalFilename"))
     print("   manifest DPI:", manifest)
-    good = len(icons) == 11 and max(scores) < 3 and ver.get("ProductVersion") == "0.8.35R" and ver.get("FileDescription") == want_desc and manifest
+    good = len(icons) == 11 and max(scores) < 3 and ver.get("ProductVersion") == "0.8.36R" and ver.get("FileDescription") == want_desc and manifest
     print("   RESULT:", "OK" if good else "PROBLEM")
     ok &= good
 # embedded content
 d = open("build2/Resona.exe", "rb").read()
-for needle in (b"BrowserLogin", b'"0.8.35R"', b"open_in_browser", b"Not connecting? Paste", b"Sleep timer", b"parallel", b"pystray", b"dbg_report", b"Collect report", b"install_diagnostics", b"PlainWindow", b"Reverse order", b"pick_account", b"Switch Google account", b"inject_into_ssl", b"_is_network_error", b"use_plain", b"Use a normal browser window", b"_download_video", b"vid_list", b"Highest resolution", b"Download a video", b"SEARCH_MAX", b"search:", b"winrt.windows.media", b"smtc_update"):
+for needle in (b"BrowserLogin", b'"0.8.36R"', b"open_in_browser", b"Not connecting? Paste", b"Sleep timer", b"parallel", b"pystray", b"dbg_report", b"Collect report", b"install_diagnostics", b"PlainWindow", b"Reverse order", b"pick_account", b"Switch Google account", b"inject_into_ssl", b"_is_network_error", b"use_plain", b"Use a normal browser window", b"_download_video", b"vid_list", b"Highest resolution", b"Download a video", b"SEARCH_MAX", b"search:", b"winrt.windows.media", b"smtc_update"):
     print("   launcher payload contains", needle.decode(), needle in d)
     ok &= needle in d
 s = open("build2/Resona-Setup.exe", "rb").read()

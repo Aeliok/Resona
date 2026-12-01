@@ -1,4 +1,4 @@
-RESONA 0.8.35R
+RESONA 0.8.36R
 Download music from YouTube and SoundCloud links (with embedded cover art) and play it in a pure-black player.
 Made by aeliok · © aeliok, all rights reserved.
 
@@ -95,6 +95,9 @@ IF SOMETHING GOES WRONG
     Settings > Debug before sending it: passwords, tokens, cookies, e-mail addresses and your Windows user name are
     removed, and nothing is sent anywhere by Resona itself. The red number on the bug is how many errors were
     caught since Resona started; "Clear" resets it; "Add a test error" checks that collecting works.
+  - 0.8.36R: SoundCloud stays connected: its new sign-in gives a token that lasts about a day, and Resona now renews
+    it by itself (like the SoundCloud website does) before it runs out, after a refused request and in the
+    background. Sign in to SoundCloud once more after updating so Resona gets the renewal key.
   - 0.8.35R: updates come from the GitHub releases of Aeliok/Resona without any setting (Settings > Updates can still
     point to another source); "Check now" works out of the box.
   - 0.8.34R: no more black window after minimising: the page is hidden while the window is minimised and shown again

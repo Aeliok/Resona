@@ -49,8 +49,8 @@ const (
 	appName    = "Resona"
 	legacyName = "MusicGrab" // name of the first version: its settings and FFmpeg/Deno are picked up
 	author     = "aeliok"
-	appVer     = "0.8.35R"
-	fileVer    = "0.8.35.0"
+	appVer     = "0.8.36R"
+	fileVer    = "0.8.36.0"
 	pyVer      = "3.12.10"
 	wv2URL     = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
 	denoURL    = "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip"

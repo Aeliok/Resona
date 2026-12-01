@@ -24,7 +24,7 @@ var payload embed.FS
 const (
 	appName   = "Resona"
 	author    = "aeliok"
-	appVer    = "0.8.35R"
+	appVer    = "0.8.36R"
 	uninstKey = `Software\Microsoft\Windows\CurrentVersion\Uninstall\Resona`
 )
 

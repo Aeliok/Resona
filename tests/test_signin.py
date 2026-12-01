@@ -111,7 +111,7 @@ def t_chromium_flow():
     sc = hub.providers["soundcloud"]
     sc.LOGIN_URL = BASE + "/signin"
     sc.SITES = ("127.0.0.1",)
-    sc._finish = lambda tok: sc.save({"token": tok, "user": "tester"})
+    sc._finish = lambda tok, ref="": sc.save({"token": tok, "refresh": ref, "user": "tester"})
     got, ev = {}, threading.Event()
 
     def done(st, err):
@@ -210,7 +210,7 @@ def t_firefox():
     opened = []
     S.open_in_browser = lambda u: opened.append(u) or True
     sc = hub.providers["soundcloud"]
-    sc._finish = lambda tok: sc.save({"token": tok, "user": "ff"})
+    sc._finish = lambda tok, ref="": sc.save({"token": tok, "refresh": ref, "user": "ff"})
     sc.POLL = 0.2
     got, ev = {}, threading.Event()
     r = sc.login(lambda st, err: (got.update(st=st, err=err), ev.set()))
@@ -316,7 +316,7 @@ def t_auto_fallback():
     sc.LOGIN_URL = BASE + "/reject-first"
     sc.SITES = ("127.0.0.1",)
     sc.REJECT_CHECK = True
-    sc._finish = lambda tok: sc.save({"token": tok, "user": "tester"})
+    sc._finish = lambda tok, ref="": sc.save({"token": tok, "refresh": ref, "user": "tester"})
     got, ev, notes = {}, threading.Event(), []
     warnings = []
     import logging
@@ -366,7 +366,7 @@ def t_plain_remembered():
     sc.LOGIN_URL = BASE + "/plainsign"
     sc.SITES = ("127.0.0.1",)
     sc.REJECT_CHECK = True
-    sc._finish = lambda tok: sc.save({"token": tok, "user": "tester"})
+    sc._finish = lambda tok, ref="": sc.save({"token": tok, "refresh": ref, "user": "tester"})
     S._set_mode_pref(home, "soundcloud", "plain")
     got, ev, notes = {}, threading.Event(), []
     r = sc.login(lambda st, err: (got.update(st=st, err=err), ev.set()), note=notes.append)
@@ -468,7 +468,7 @@ def t_relaunch_race():
     sc = hub.providers["soundcloud"]
     sc.LOGIN_URL = BASE + "/never"
     sc.SITES = ("127.0.0.1",)
-    sc._finish = lambda tok: sc.save({"token": tok, "user": "tester"})
+    sc._finish = lambda tok, ref="": sc.save({"token": tok, "refresh": ref, "user": "tester"})
     first = []
     sc.login(lambda st, err: first.append((st, err)))
     time.sleep(3)

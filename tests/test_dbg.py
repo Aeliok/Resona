@@ -108,13 +108,13 @@ ui = {"w": 1280, "h": 820, "dpr": 1.25, "tab": "my", "theme": "resona", "playing
       "acts": [[30, "boot", 35, True], [12, "start", 800, False]], "queue": [{"t": "Artist - Song", "s": "ERROR: nope"}],
       "late": [{"t": time.time() * 1000, "src": "error", "msg": "late page error", "stack": "at x (ui:1:1)", "n": 1}]}
 open(os.path.join(home, "app.log"), "w").write("2026-01-01 10:00:00  line one\n2026-01-01 10:00:01  token=abcdefghijklmnopqrstuvwxyz\n" + "\n".join(f"l{i}" for i in range(300)) + "\n")
-open(os.path.join(home, "crash.log"), "w").write("--- Resona 0.8.35R ---\nCrashy\n")
+open(os.path.join(home, "crash.log"), "w").write("--- Resona 0.8.36R ---\nCrashy\n")
 r = api.dbg_report(ui)
 check("report ok, file saved, name pattern", r["ok"] and r["name"].startswith("resona-debug-") and os.path.exists(os.path.join(app.DBG_DIR, r["name"])), r.get("error"))
 t = r["text"]
 for h in ("RESONA DEBUG REPORT", "===== ERRORS =====", "===== PAGE =====", "===== SYSTEM =====", "===== STATE =====", "===== LOG FILES ====="):
     check("section " + h, h in t)
-check("version in the header", "Resona 0.8.35R" in t)
+check("version in the header", "Resona 0.8.36R" in t)
 check("clipboard: False on Linux, report still returned for the page to copy", r["copied"] is False and len(r["text"]) > 500)
 check("errors are in the report with context and traceback", "download · Test Song" in t and "OSError: nope" in t)
 check("warnings are marked", "WARN  accounts" in t)
@@ -150,7 +150,7 @@ check("dbg_note stores the error of the page", api.dbg_note("error", "x is not d
 for i in range(200): api.dbg_note("error", f"flood {i}")
 check("a flood is dropped (collector stays small)", len(app._dbg) < 80, len(app._dbg))
 b = api.boot()
-check("boot tells how many errors there are", b["dbg"] == app.dbg_count() and b["version"] == "0.8.35R", b.get("dbg"))
+check("boot tells how many errors there are", b["dbg"] == app.dbg_count() and b["version"] == "0.8.36R", b.get("dbg"))
 check("dbg_clear empties", api.dbg_clear() == 0 and app.dbg_count() == 0)
 opened = []
 import subprocess
